@@ -1,2 +1,53 @@
-<h1>Stocks#edit</h1>
-<p>Find me in app/views/stocks/edit.html.erb</p>
+<h1>Edit Stock</h1>
+<%= form_with model: @stock, local: true do |form| %>
+  <% if @stock.errors.any? %>
+    <div class="alert alert-danger">
+      <h4><%= pluralize(@stock.errors.count, "error") %> prohibited this stock from being saved:</h4>
+      <ul>
+        <% @stock.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  <div class="form-group">
+    <%= form.label :name, "Name" %>
+    <%= form.text_field :name, class: "form-control" %>
+  </div>
+  <div class="form-group">
+    <%= form.label :stock_type, "Stock type" %>
+    <%= form.select :stock_type,
+        options_for_select([
+          ['chicken', 'chicken'],
+          ['beef', 'beef'],
+          ['vegetable', 'vegetable'],
+          ['seafood', 'seafood'],
+          ['bone_broth', 'bone_broth'],
+          ['mushroom', 'mushroom']
+        ], @stock.stock_type),
+        { prompt: 'Select type...' },
+        { class: "form-control" } %>
+  </div>
+  <div class="form-group">
+    <%= form.label :description %>
+    <%= form.text_area :description, class: "form-control", rows: 3 %>
+  </div>
+  <div class="form-group">
+    <%= form.label :quantity, "Quantity" %>
+    <%= form.number_field :quantity, class: "form-control" %>
+  </div>
+  <div class="form-group">
+    <%= form.label :unit %>
+    <%= form.text_field :unit, class: "form-control", placeholder: "e.g., liters, cups, gallons" %>
+  </div>
+  <div class="form-group">
+    <%= form.label :created_by_id, "Created By" %>
+    <%= form.collection_select :created_by_id, User.all, :id, :name,
+        { prompt: 'Select user...' },
+        { class: "form-control" } %>
+  </div>
+  <div class="actions">
+    <%= form.submit "Update Stock", class: "btn btn-primary" %>
+    <%= link_to "Cancel", @stock, class: "btn btn-secondary" %>
+  </div>
+<% end %>

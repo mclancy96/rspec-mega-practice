@@ -23,7 +23,7 @@ class StockBatch < ApplicationRecord
   end
 
   def expires_soon?
-    days_until_expiration <= 7 && days_until_expiration > 0
+    days_until_expiration <= 3 && days_until_expiration > 0
   end
 
   def age_in_days
@@ -31,7 +31,7 @@ class StockBatch < ApplicationRecord
   end
 
   def self.expired
-    where("expiration_date < ?", Date.current)
+    where('expiration_date < ?', Date.current)
   end
 
   def self.expiring_soon
@@ -43,9 +43,9 @@ class StockBatch < ApplicationRecord
   def expiration_after_production
     return unless production_date && expiration_date
 
-    if expiration_date <= production_date
-      errors.add(:expiration_date, "must be after production date")
-    end
+    return unless expiration_date <= production_date
+
+    errors.add(:expiration_date, 'must be after production date')
   end
 
   def reasonable_shelf_life
@@ -53,9 +53,9 @@ class StockBatch < ApplicationRecord
 
     shelf_life = (expiration_date - production_date).to_i
     if shelf_life > 365
-      errors.add(:expiration_date, "shelf life cannot exceed 1 year")
+      errors.add(:expiration_date, 'shelf life cannot exceed 1 year')
     elsif shelf_life < 1
-      errors.add(:expiration_date, "shelf life must be at least 1 day")
+      errors.add(:expiration_date, 'shelf life must be at least 1 day')
     end
   end
 end

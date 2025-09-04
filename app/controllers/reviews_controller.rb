@@ -1,6 +1,6 @@
 class ReviewsController < ApplicationController
   before_action :set_stock
-  before_action :set_review, only: [ :show ]
+  before_action :set_review, only: [:show]
 
   def index
     @reviews = @stock.reviews.includes(:stock)
@@ -17,9 +17,9 @@ class ReviewsController < ApplicationController
     @review = @stock.reviews.build(review_params)
 
     if @review.save
-      redirect_to [ @stock, @review ], notice: "Review was successfully created."
+      redirect_to @stock, notice: 'Review was successfully created.'
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
