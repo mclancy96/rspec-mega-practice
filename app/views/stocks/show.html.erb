@@ -1,0 +1,32 @@
+<h1><%= @stock.name %></h1>
+<div class="stock-details">
+  <p><strong>Type:</strong> <%= @stock.stock_type.humanize %></p>
+  <p><strong>Description:</strong> <%= @stock.description %></p>
+  <p><strong>Quantity:</strong> <%= @stock.quantity %> <%= @stock.unit %></p>
+  <p><strong>Created by:</strong> <%= @stock.created_by.name %></p>
+  <p><strong>Average Rating:</strong> ⭐ <%= @stock.average_rating %>/5</p>
+  <% if @stock.low_stock? %>
+    <div class="alert alert-warning">⚠️ Low Stock Alert!</div>
+  <% end %>
+</div>
+<div class="actions">
+  <%= link_to "Edit", edit_stock_path(@stock), class: "btn btn-primary" %>
+  <%= link_to "Delete", @stock, method: :delete,
+      confirm: "Are you sure?", class: "btn btn-danger" %>
+  <%= link_to "Back to Stocks", stocks_path, class: "btn btn-secondary" %>
+</div>
+<hr>
+<h3>Reviews (<%= @reviews.count %>)</h3>
+<% if @reviews.any? %>
+  <% @reviews.each do |review| %>
+    <div class="review">
+      <p><strong><%= review.reviewer_name %></strong> - ⭐ <%= review.rating %>/5</p>
+      <p><%= review.comment %></p>
+      <small>Posted <%= time_ago_in_words(review.created_at) %> ago</small>
+    </div>
+    <hr>
+  <% end %>
+<% else %>
+  <p>No reviews yet. Be the first to review this stock!</p>
+<% end %>
+<%= link_to "Add Review", new_stock_review_path(@stock), class: "btn btn-success" %>

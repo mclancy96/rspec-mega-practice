@@ -1,0 +1,33 @@
+<h1>🍲 Nihar's Stock Tracker</h1>
+<p class="subtitle">Managing the finest food stocks since today!</p>
+<div class="search-form">
+  <%= form_with url: stocks_path, method: :get, local: true do |form| %>
+    <%= form.text_field :search, placeholder: "Search stocks...", value: params[:search] %>
+    <%= form.select :type, options_for_select([['All Types', ''], ['Chicken', 'chicken'], ['Beef', 'beef'], ['Vegetable', 'vegetable'], ['Seafood', 'seafood'], ['Bone Broth', 'bone_broth'], ['Mushroom', 'mushroom']], params[:type]) %>
+    <%= form.submit "Search", class: "btn btn-primary" %>
+  <% end %>
+</div>
+<div class="actions">
+  <%= link_to "Add New Stock", new_stock_path, class: "btn btn-success" %>
+  <%= link_to "Low Stock Alert", low_stock_stocks_path, class: "btn btn-warning" %>
+</div>
+<div class="stocks-grid">
+  <% @stocks.each do |stock| %>
+    <div class="stock-card">
+      <h3><%= link_to stock.name, stock %></h3>
+      <p><strong>Type:</strong> <%= stock.stock_type.humanize %></p>
+      <p><strong>Quantity:</strong> <%= stock.quantity %> <%= stock.unit %></p>
+      <p><strong>Rating:</strong> ⭐ <%= stock.average_rating %>/5</p>
+      <% if stock.low_stock? %>
+        <div class="alert alert-warning">⚠️ Low Stock!</div>
+      <% end %>
+    </div>
+  <% end %>
+</div>
+<% if @stocks.empty? %>
+  <div class="empty-state">
+    <h3>No stocks found!</h3>
+    <p>Maybe it's time to make some soup? 🍲</p>
+    <%= link_to "Add the first stock", new_stock_path, class: "btn btn-primary" %>
+  </div>
+<% end %>
