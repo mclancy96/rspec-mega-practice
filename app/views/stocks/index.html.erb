@@ -1,10 +1,19 @@
 <h1>🍲 Nihar's Stock Tracker</h1>
 <p class="subtitle">Managing the finest food stocks since today!</p>
+<h2>Stocks</h2>
+<div class="sorting-links">
+  <p>Sort by:
+    <%= link_to "Name", stocks_path(sort: "name") %>
+    | <%= link_to "Type", stocks_path(sort: "type") %>
+    | <%= link_to "Quantity", stocks_path(sort: "quantity") %>
+  </p>
+</div>
 <div class="search-form">
   <%= form_with url: stocks_path, method: :get, local: true do |form| %>
     <%= form.text_field :search, placeholder: "Search stocks...", value: params[:search] %>
-    <%= form.select :type, options_for_select([['All Types', ''], ['Chicken', 'chicken'], ['Beef', 'beef'], ['Vegetable', 'vegetable'], ['Seafood', 'seafood'], ['Bone Broth', 'bone_broth'], ['Mushroom', 'mushroom']], params[:type]) %>
+    <%= form.select :type, options_for_select([['All Types', ''], ['chicken', 'chicken'], ['beef', 'beef'], ['vegetable', 'vegetable'], ['seafood', 'seafood'], ['bone_broth', 'bone_broth'], ['mushroom', 'mushroom']], params[:type]) %>
     <%= form.submit "Search", class: "btn btn-primary" %>
+    <%= form.submit "Filter", class: "btn btn-secondary" %>
   <% end %>
 </div>
 <div class="actions">
@@ -13,13 +22,13 @@
 </div>
 <div class="stocks-grid">
   <% @stocks.each do |stock| %>
-    <div class="stock-card">
+    <div class="stock-card" id="stock_<%= stock.id %>">
       <h3><%= link_to stock.name, stock %></h3>
-      <p><strong>Type:</strong> <%= stock.stock_type.humanize %></p>
+      <p><strong>Type:</strong> <%= stock.stock_type.humanize %> (<%= stock.stock_type %>)</p>
       <p><strong>Quantity:</strong> <%= stock.quantity %> <%= stock.unit %></p>
       <p><strong>Rating:</strong> ⭐ <%= stock.average_rating %>/5</p>
       <% if stock.low_stock? %>
-        <div class="alert alert-warning">⚠️ Low Stock!</div>
+        <div class="alert alert-warning low-stock-warning">⚠️ Low Stock!</div>
       <% end %>
     </div>
   <% end %>

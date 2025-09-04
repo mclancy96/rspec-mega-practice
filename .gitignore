@@ -4,3 +4,5 @@ tmp
 config/master.key
 config/credentials.yml.enc
 storage/*.sqlite3*
+storage/development.sqlite3
+storage/test.sqlite3
