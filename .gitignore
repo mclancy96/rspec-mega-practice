@@ -3,3 +3,4 @@ log
 tmp
 config/master.key
 config/credentials.yml.enc
+storage/*.sqlite3*
