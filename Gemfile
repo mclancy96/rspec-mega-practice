@@ -56,7 +56,7 @@ group :development, :test do
   gem "rspec-rails", "~> 6.0"
 
   # FactoryBot for test data creation
-  gem "factory_bot_rails", "~> 6.4"
+  gem "factory_bot_rails", "~> 6.5"
 
   # Debugging tool
   gem "pry", "~> 0.14"
