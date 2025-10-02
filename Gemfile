@@ -72,7 +72,7 @@ group :test do
   gem "capybara", "~> 3.39"
 
   # Selenium WebDriver for browser testing
-  gem "selenium-webdriver", "~> 4.15"
+  gem "selenium-webdriver", "~> 4.36"
 
   # Database cleaner for test isolation
   gem "database_cleaner-active_record", "~> 2.1"
